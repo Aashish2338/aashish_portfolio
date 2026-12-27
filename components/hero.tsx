@@ -2,15 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Download, Github, Linkedin, Mail } from "lucide-react";
+import { Eye, Github, Linkedin, Mail } from "lucide-react";
 import Image from "next/image";
 import { personal } from "@/lib/data";
 import { buttonVariants } from "@/components/ui/button";
-import { getResumeDownloadName } from "@/lib/utils";
 
 const floatingChips = [
   { label: "Android", className: "left-[6%] top-[22%]", delay: 0 },
-  { label: "Web", className: "left-[40%] top-[22%]", delay: 0.3},
+  { label: "Web", className: "left-[40%] top-[22%]", delay: 0.3 },
   { label: "Backend", className: "left-[50%] top-[20%]", delay: 1 },
   { label: "Kotlin", className: "right-[8%] top-[18%]", delay: 0.6 },
   { label: "Jetpack Compose", className: "left-[10%] bottom-[26%]", delay: 1.2 },
@@ -69,11 +68,6 @@ function useTypingEffect(words: string[]) {
 
 export function Hero() {
   const typed = useTypingEffect(personal.taglineRoles);
-  const [downloadName, setDownloadName] = useState("Aashish_Vishavkarma.pdf");
-
-  useEffect(() => {
-    setDownloadName(getResumeDownloadName());
-  }, []);
 
   return (
     <section
@@ -154,10 +148,11 @@ export function Hero() {
             </a>
             <a
               href={personal.resumeUrl}
-              download={downloadName}
+              target="_blank"
+              rel="noopener noreferrer"
               className={buttonVariants({ variant: "outline", size: "lg" })}
             >
-              <Download size={16} /> Download resume
+              <Eye size={16} /> Show updated resume
             </a>
           </motion.div>
 

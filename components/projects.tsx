@@ -6,6 +6,7 @@ import { ExternalLink, Github, Smartphone, Sparkles } from "lucide-react";
 import Image from "next/image";
 import { projectFilters, projects } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
+import { SkillTooltip } from "@/components/skill-tooltip";
 import { cn } from "@/lib/utils";
 
 export function Projects() {
@@ -76,10 +77,10 @@ export function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.4, delay: (i % 3) * 0.08 }}
-                whileHover={{ y: -8 }}
-                className="glass-card group flex flex-col overflow-hidden"
+                whileHover={{ y: -8, zIndex: 10 }}
+                className="glass-card group flex flex-col"
               >
-                <div className="flex aspect-video items-center justify-center bg-gradient-to-br from-slate-100 via-cyan-50 to-teal-50 dark:from-ink-slate dark:to-ink">
+                <div className="flex aspect-video items-center justify-center overflow-hidden rounded-t-2xl bg-gradient-to-br from-slate-100 via-cyan-50 to-teal-50 dark:from-ink-slate dark:to-ink">
                   {project.iconUrl ? (
                     <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-lg sm:h-24 sm:w-24">
                       <Image
@@ -120,13 +121,15 @@ export function Projects() {
                   </p>
 
                   <div className="mt-4 flex flex-wrap gap-1.5">
-                    {project.tech.map((t) => (
-                      <span
+                    {project.tech.map((t, techIndex) => (
+                      <SkillTooltip
                         key={t}
-                        className="rounded-md bg-ink/5 px-2 py-0.5 text-[11px] text-ink/60 dark:bg-white/5 dark:text-paper/60"
+                        skill={t}
+                        tooltipId={`project-skill-tooltip-${i}-${techIndex}`}
+                        triggerClassName="cursor-pointer rounded-md border border-ink/10 bg-ink/5 px-2 py-0.5 text-[11px] text-ink/70 transition-colors hover:border-cyan-500/50 hover:text-cyan-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:border-white/10 dark:bg-white/5 dark:text-paper/75 dark:hover:text-cyan-300"
                       >
                         {t}
-                      </span>
+                      </SkillTooltip>
                     ))}
                   </div>
 

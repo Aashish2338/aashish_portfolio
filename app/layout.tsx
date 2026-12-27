@@ -68,6 +68,7 @@ const jsonLd = {
   url: siteUrl,
   sameAs: [personal.github, personal.linkedin],
 };
+const serializedJsonLd = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 
 export default function RootLayout({
   children,
@@ -79,7 +80,7 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializedJsonLd }}
         />
       </head>
       <body className={`${inter.variable} ${poppins.variable}`}>

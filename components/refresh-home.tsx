@@ -4,10 +4,17 @@ import { useEffect } from "react";
 
 export function RefreshHome() {
   useEffect(() => {
-    if (window.location.hash && window.location.hash !== "#home") {
-      history.replaceState(null, "", "#home");
-    }
-    window.scrollTo(0, 0);
+    const targetId = window.location.hash.slice(1);
+    if (!targetId) return;
+
+    const target = document.getElementById(targetId);
+    if (!target) return;
+
+    const frameId = window.requestAnimationFrame(() => {
+      target.scrollIntoView({ block: "start" });
+    });
+
+    return () => window.cancelAnimationFrame(frameId);
   }, []);
 
   return null;

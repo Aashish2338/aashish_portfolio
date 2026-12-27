@@ -2,25 +2,19 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Download, Menu, X } from "lucide-react";
+import { Eye, Menu, X } from "lucide-react";
 import { navLinks, personal } from "@/lib/data";
 import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { getResumeDownloadName } from "@/lib/utils";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [downloadName, setDownloadName] = useState("Aashish_Vishavkarma.pdf");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    setDownloadName(getResumeDownloadName());
   }, []);
 
   useEffect(() => {
@@ -39,14 +33,12 @@ export function Navbar() {
       initial={{ y: -80 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "py-3" : "py-5"
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "py-3" : "py-5"
+        }`}
     >
       <div
-        className={`container flex items-center justify-between rounded-2xl px-5 py-3 transition-all duration-300 ${
-          scrolled ? "glass-card" : "bg-transparent"
-        }`}
+        className={`container flex items-center justify-between rounded-2xl px-5 py-3 transition-all duration-300 ${scrolled ? "glass-card" : "bg-transparent"
+          }`}
       >
         <a href="#home" className="font-display text-lg font-semibold">
           AV<span className="text-cyan-700 dark:text-android">.</span>
@@ -71,10 +63,11 @@ export function Navbar() {
           <ThemeToggle />
           <a
             href={personal.resumeUrl}
-            download={downloadName}
+            target="_blank"
+            rel="noopener noreferrer"
             className={buttonVariants({ variant: "outline", size: "sm" })}
           >
-            <Download size={14} /> CV
+            <Eye size={14} /> Show updated resume
           </a>
           <a href="#contact" className={buttonVariants({ size: "sm" })}>
             Hire me

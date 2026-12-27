@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { skillCategories } from "@/lib/data";
+import { SkillTooltip } from "@/components/skill-tooltip";
 
 export function Skills() {
   return (
@@ -44,14 +45,21 @@ export function Skills() {
               </div>
 
               <ul className="mt-4 space-y-1.5">
-                {cat.items.map((item) => (
-                  <li
-                    key={item}
-                    className="text-sm text-ink/65 dark:text-paper/65"
-                  >
-                    {item}
-                  </li>
-                ))}
+                {cat.items.map((item, itemIndex) => {
+                  const tooltipId = `skill-tooltip-${i}-${itemIndex}`;
+
+                  return (
+                    <li key={item}>
+                      <SkillTooltip
+                        skill={item}
+                        tooltipId={tooltipId}
+                        triggerClassName="text-left text-sm text-ink/65 underline decoration-transparent underline-offset-4 transition-colors hover:text-cyan-700 hover:decoration-cyan-500 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:text-paper/65 dark:hover:text-cyan-300"
+                      >
+                        {item}
+                      </SkillTooltip>
+                    </li>
+                  );
+                })}
               </ul>
             </motion.div>
           ))}

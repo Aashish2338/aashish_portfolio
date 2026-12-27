@@ -16,7 +16,7 @@ export const personal = {
   location: "Gurgaon, Haryana, India",
   github: "https://github.com/Aashish2338",
   linkedin: "https://www.linkedin.com/in/aashish-vishavkarma-128650177/",
-  resumeUrl: "/resume.pdf",
+  resumeUrl: "https://updatedcv.aashishvishavkarma.com/",
   summary:
     "Senior Software Developer with 5 years building production-grade mobile, backend and web experiences using Kotlin, Java, SpringBoot, JavaScript, ReactJS and modern frameworks. Specializes in Kotlin Multiplatform, clean MVVM architecture, and scalable apps consumed by hundreds of thousands of users, backed by strong CI/CD and testing practices.",
 };
@@ -119,26 +119,26 @@ export type ExperienceItem = {
 
 export const experience: ExperienceItem[] = [
   {
-    company: "Sri Aurobindo Society",
+    company: "Sri Aurobindo Society (Rupantar)",
     role: "Senior Android/Web/Backend Developer",
     period: "Sept 2024 – Present",
     current: true,
   },
   {
-    company: "Aforeserve Technologies",
-    role: "Senior Android Developer",
-    period: "April 2021 – Sept 2024",
+    company: "Aforeserve (Xtracover) Technologies Pvt. Ltd.",
+    role: "Android Developer",
+    period: "April 2021 – Sept 2023",
   },
   {
     company: "Sagar Informatics",
-    role: "Android Developer",
+    role: "6-Month Android Development Training",
     period: "Sept 2020 – March 2021",
   },
-  {
-    company: "Xcrino Business Solutions",
-    role: "Android Developer",
-    period: "June 2019 – Aug 2020",
-  },
+  // {
+  //   company: "Xcrino Business Solutions",
+  //   role: "Android Developer",
+  //   period: "June 2019 – Aug 2020",
+  // },
 ];
 
 export type ProjectCategory = "Education" | "Logistics" | "Enterprise" | "Finance";
@@ -164,16 +164,6 @@ export const projects: Project[] = [
       "A next-gen personal finance and expense analytics mobile app with real-time budget forecasting, payment gateway integration, and biometric authentication.",
     tech: ["Kotlin", "Jetpack Compose", "Coroutines", "Flow", "Room", "Clean Architecture", "Payment Gateway"],
     iconUrl: "/fintrack_icon.jpg",
-  },
-  {
-    name: "AuroScholar",
-    category: "Education",
-    description:
-      "A learning companion app built for structured, scalable access to educational content with a focus on smooth navigation and offline-friendly design.",
-    tech: ["Kotlin", "Jetpack Compose", "MVVM", "Room", "Firebase", "Ktor", "Coroutines", "Flow", "Navigation",],
-    playStoreUrl: "https://play.google.com/store/apps/details?id=com.auro.application",
-    iconUrl:
-      "https://play-lh.googleusercontent.com/mWnLYyzE6jORfZEMyMl8kieVaQY7_VeryxdDl2n1usW2Y0IhqA3SLOx5elFAnRFY2bGoqJYVXr0CM_Hpea0jpec=s512-rw",
   },
   {
     name: "My Learning Assessment",
@@ -229,6 +219,26 @@ export const projects: Project[] = [
       "https://play.google.com/store/apps/details?id=com.xtracover.Sellncashpartnerrider.app",
     iconUrl:
       "https://play-lh.googleusercontent.com/0GRbIY0AU9tVZ-mi8uIDzsQu5BpLJOij8fcQUDMFMVF8d_gdZQNhaVrnKuKN_vFAjZ5HElfLS4efs2UJuo__mw=s512-rw",
+  },
+  {
+    name: "XtraCover for Business",
+    category: "Enterprise",
+    description:
+      "B2B wholesale re-commerce app for mobile retailers, shop owners, and corporate businesses to source certified refurbished, open-box, and pre-owned smartphones, tablets, and laptops with 64-point quality checks, business KYC onboarding, order tracking, and integrated digital payments.",
+    tech: ["Kotlin", "MVVM", "Retrofit", "Room", "Rest API", "XML", "Payment Gateway"],
+    playStoreUrl:
+      "https://play.google.com/store/apps/details?id=com.xtracover.b2bdharmah&hl=en_IN",
+    iconUrl: "/xtracover-business-icon.webp",
+  },
+  {
+    name: "XtraCover-RevLog",
+    category: "Logistics",
+    description:
+      "Field force tracking and reverse logistics app built for authorized XtraCover partners, vendors, and field agents to manage assigned device pickups, track e-waste collection leads in real time, and streamline supervisor coordination digitally.",
+    tech: ["Kotlin", "MVVM", "Google Maps SDK", "Retrofit", "Coroutines", "Firebase", "Rest API", "XML"],
+    playStoreUrl:
+      "https://play.google.com/store/apps/details?id=com.xtracover.revlog&hl=en_IN",
+    iconUrl: "/xtracover-revlog-icon.webp",
   },
   {
     name: "Courier Mitra",

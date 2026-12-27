@@ -57,9 +57,12 @@ Next.js server runtime.
 1. Run the checks and `npm run build`.
 2. Upload the **contents** of `out/` to the domain's document root (commonly
    `public_html`).
-3. Keep the existing `CNAME` record aligned with the domain configured in
+3. Keep the generated `.htaccess` file in the document root. It redirects HTTP
+   to HTTPS and configures security headers; confirm Apache's `mod_rewrite` and
+   `mod_headers` modules are enabled by the host.
+4. Keep the existing `CNAME` record aligned with the domain configured in
    `lib/site.ts`.
-4. Set the three EmailJS public environment variables in `.env.local` before
+5. Set the three EmailJS public environment variables in `.env.local` before
    building if the contact form should send messages. Static output contains
    these public values, so do not use secrets.
 

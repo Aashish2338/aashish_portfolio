@@ -140,6 +140,9 @@ export function Contact() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
                 className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-paper/95 dark:bg-ink/95"
               >
                 <motion.div
@@ -159,7 +162,11 @@ export function Contact() {
             )}
           </AnimatePresence>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="space-y-4"
+            inert={sent}
+          >
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <Input

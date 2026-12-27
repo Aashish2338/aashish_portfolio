@@ -103,7 +103,7 @@ async function start() {
     throw new RangeError(`Invalid PORT: ${process.env.PORT}`);
   }
 
-  server.listen(port, "0.0.0.0", () => {
+  server.listen(port, "127.0.0.1", () => {
     const address = server.address();
     if (!address || typeof address === "string") {
       throw new Error("Unable to determine the static server port.");
